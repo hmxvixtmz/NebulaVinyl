@@ -23,3 +23,4 @@ Sitio web de una tienda de discos de vinilo. Continúa el Laboratorio 7 e integr
 
 Consulta `GUIA_PROYECTO_FINAL.txt` para los pasos de ejecución, la sustentación y Git/GitHub.
 No subir `node_modules/` al repositorio.
+Actualización del proyecto final de NebulaVinyl.
