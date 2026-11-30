@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nebula Vinyl, tienda de discos de vinilo.">
+    <title>Nebula Vinyl - Inicio</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <h2>🎵 Nebula Vinyl</h2>
+        <p>Discos que viajan entre estrellas.</p>
+    </div>
+
+    <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰ Menú</button>
+    <nav class="nav-list">
+        <a href="index.html">Inicio</a>
+        <a href="menu.html">Menú</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <h1>Explora música de otro universo</h1>
+
+    <p>Bienvenido a Nebula Vinyl, una tienda inspirada en el espacio donde encontrarás discos de vinilo clásicos y modernos.</p>
+
+    <section class="multimedia">
+        <h2>Ambiente Nebula</h2>
+        <p>Activa una ambientación electrónica mientras exploras nuestra tienda.</p>
+        <audio id="musicaFondo" src="audio/ambiente-nebula.mp3" loop></audio>
+        <button type="button" class="btn" id="btnMusica">Reproducir música</button>
+    </section>
+
+    <section class="sello-canvas">
+        <h2>Distintivo de la tienda</h2>
+        <canvas id="canvasNebula" width="320" height="180" aria-label="Sello gráfico de Nebula Vinyl"></canvas>
+    </section>
+
+    <h2>Colecciones destacadas</h2>
+
+    <ul>
+        <li>Vinilos de edición limitada.</li>
+        <li>Álbumes clásicos.</li>
+        <li>Arte espacial.</li>
+        <li>Colecciones exclusivas.</li>
+    </ul>
+
+    <div class="imagenes">
+        <img src="https://www.infobae.com/resizer/v2/7ZHYV5CQHFAHDKDYQJONE33XOA.jpg?auth=9bd91cfef2c5888b38e17ddd1039e9ebd04f80f806630072543505ba8812efd1&smart=true&width=992&height=558&quality=85" alt="Discos">
+
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800" alt="Tocadiscos">
+    </div>
+
+</main>
+
+<footer>
+
+    <p>© 2026 Nebula Vinyl</p>
+
+</footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/jquery.js"></script>
+<script src="js/app.js" defer></script>
+
+</body>
+</html>

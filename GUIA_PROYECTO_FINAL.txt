@@ -1,0 +1,105 @@
+NEBULA VINYL — GUÍA PARA EL PROYECTO FINAL (INF 122)
+
+1. QUÉ SE MODIFICÓ
+- Se conservó el sitio original del Laboratorio 7: servidor Express, API /api/menu, páginas, formulario y archivos multimedia.
+- En public/menu.html se integró Vue 3.
+- public/js/menu-vue.js usa Vue para consultar /api/menu y mostrar los productos.
+- El catálogo permite buscar por nombre o descripción, filtrar por categoría y agregar unidades al contador del pedido.
+- El CSS conserva el estilo oscuro y adaptable de Nebula Vinyl.
+- Vue se carga por CDN; no hace falta instalar otro paquete ni cambiar Express.
+
+2. CÓMO EJECUTAR
+1) Descomprime el ZIP.
+2) Abre en VS Code la carpeta NebulaVinyl_ProyectoFinal.
+3) Abre Terminal > New Terminal.
+4) Ejecuta: npm install
+5) Ejecuta: npm start
+6) Abre: http://localhost:3000
+7) Para probar Vue abre: http://localhost:3000/menu.html
+8) Prueba búsqueda, filtro de categoría y botón “Añadir al pedido”.
+Mantén la terminal abierta mientras uses el sitio. Si cambias server.js, reinicia el servidor.
+
+3. INVESTIGACIÓN PARA SUSTENTAR (NO ES UN INFORME PARA ENTREGAR)
+VUE 3
+- Quién lo mantiene: proyecto independiente impulsado por la comunidad; fue creado por Evan You, quien sigue como líder del proyecto, junto con un equipo de colaboradores.
+- Enfoque: framework progresivo de JavaScript para crear interfaces mediante componentes, plantillas declarativas y reactividad.
+- Cómo se empieza: se puede crear un proyecto con npm create vue@latest; para mejorar una página HTML existente también se puede cargar Vue 3 desde un CDN.
+- Ventaja principal: permite agregar interactividad poco a poco y actualiza la interfaz cuando cambia el estado.
+- Limitación: al usarlo por CDN no se pueden utilizar los componentes Single-File Component (.vue) ni algunas ventajas del flujo de compilación.
+
+REACT
+- Quién lo mantiene: React Foundation, alojada por Linux Foundation; la dirección técnica corresponde a las personas que contribuyen y mantienen el proyecto. Meta fue su creador y lo aportó a la fundación en febrero de 2026.
+- Enfoque: biblioteca para construir interfaces con componentes reutilizables escritos como funciones.
+- Cómo se empieza: se puede probar en un entorno en línea; para un proyecto local se recomienda comenzar con un framework compatible o agregar React a un proyecto existente.
+- Ventaja principal: su arquitectura por componentes facilita reutilizar y combinar partes de una interfaz y cuenta con un ecosistema amplio.
+- Limitación: normalmente usa JSX y herramientas de compilación; integrarlo en una página sencilla puede requerir más configuración que Vue por CDN.
+
+COMPARACIÓN Y ELECCIÓN
+- Ambos trabajan con componentes y permiten actualizar la interfaz según los datos.
+- Vue ofrece plantillas HTML y reactividad integrada; React utiliza componentes JavaScript y normalmente JSX.
+- Elegí Vue 3 para Nebula Vinyl porque el proyecto ya estaba hecho con HTML, CSS, JavaScript y Express. Pude incorporarlo directamente en la página del menú, sin reconstruir el sitio ni configurar otro proyecto.
+- La elección es adecuada para demostrar una función real: el catálogo lee los productos desde la API y permite buscar, filtrar y contar artículos.
+
+4. QUÉ EXPLICAR DEL CÓDIGO
+- createApp(...).mount('#app-vue'): crea la aplicación Vue y la conecta con la sección del menú.
+- data(): guarda productos, búsqueda, categoría, contador, carga y error.
+- computed: calcula las categorías y filtra los productos automáticamente.
+- methods: carga los datos con fetch('/api/menu') y suma al contador cuando se pulsa el botón.
+- mounted(): llama a cargarProductos cuando el componente se inicia.
+- v-for: repite una tarjeta por cada producto.
+- v-model: conecta los campos de búsqueda y categoría con los datos de Vue.
+- @click: ejecuta la función para añadir al pedido.
+
+5. GUION CORTO PARA LA PRESENTACIÓN
+“Mi proyecto se llama Nebula Vinyl y es una tienda de discos de vinilo. Para el proyecto final continué con el sitio de mi Laboratorio 7, que ya tenía un servidor Express y una API para obtener los productos.
+
+Investigué Vue y React. React trabaja con componentes escritos en JavaScript y normalmente utiliza JSX. Vue también trabaja con componentes, pero permite usar plantillas HTML y tiene un sistema de reactividad. Elegí Vue porque podía integrarlo directamente en mi página actual sin cambiar toda la estructura.
+
+Apliqué Vue en el catálogo de productos. La página consulta la API /api/menu del servidor Express. Después Vue muestra los productos y permite buscarlos, filtrarlos por categoría y agregarlos a un contador de pedido. Así, el framework tiene una función real dentro de la tienda.
+
+Para probarlo, voy a buscar un producto, seleccionar una categoría y agregar un artículo al pedido.”
+
+6. GIT Y GITHUB — PASOS DEL PROYECTO
+IMPORTANTE: no subas node_modules ni contraseñas. La profesora pide mínimo dos commits hechos desde la terminal, no subir los archivos desde el botón “Upload files”.
+
+A) Instala Git para Windows desde https://git-scm.com/downloads
+B) Cierra y vuelve a abrir VS Code.
+C) En la terminal, configura tu identidad (usa tu nombre y el correo de tu cuenta GitHub):
+   git --version
+   git config --global user.name "Victor Gomez"
+   git config --global user.email "TU_CORREO_DE_GITHUB"
+
+D) Crea un repositorio público vacío en GitHub, por ejemplo: nebulavinyl-proyecto-final
+   No agregues README, .gitignore ni licencia desde GitHub.
+
+E) En VS Code, abre la carpeta del proyecto y ejecuta:
+   git init
+   git branch -M main
+   git status
+   git add .
+   git commit -m "Primer commit: sitio Nebula Vinyl con Vue"
+
+F) Conecta el repositorio (reemplaza la dirección por la URL .git de TU repositorio):
+   git remote add origin https://github.com/TU-USUARIO/nebulavinyl-proyecto-final.git
+   git push -u origin main
+
+G) Haz un cambio pequeño en el sitio, guarda y crea el segundo commit:
+   git status
+   git add .
+   git commit -m "Agrega búsqueda y filtro al catálogo con Vue"
+   git push
+   git log --oneline
+
+H) Abre tu repositorio en GitHub y confirma que estén server.js, package.json, public/ y los dos commits. Copia el enlace público para entregarlo.
+
+7. FUENTES PARA TU INVESTIGACIÓN
+- Vue — Introducción oficial: https://vuejs.org/guide/introduction
+- Vue — Inicio rápido y uso por CDN: https://vuejs.org/guide/quick-start
+- Vue — Preguntas frecuentes y mantenimiento: https://vuejs.org/about/faq
+- React — Guía oficial: https://react.dev/learn
+- React — Instalación oficial: https://react.dev/learn/installation
+- React — Fundación y gobernanza (24 de febrero de 2026): https://react.dev/blog/2026/02/24/the-react-foundation
+- MDN — Introducción a React y configuración: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/React_getting_started
+- Vercel — Comparación Vue y React (9 de julio de 2026): https://vercel.com/i/vue-vs-react
+
+NOTA: La guía de la profesora indica que no se entrega un informe escrito; estos apuntes son para estudiar la sustentación oral.

@@ -1,0 +1,21 @@
+{
+  "name": "nebulavinyl-laboratorio7",
+  "version": "1.0.0",
+  "description": "Nebula Vinyl - Laboratorio 7 INF 122: servidor Node.js, API, fetch y jQuery",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "INF122",
+    "Laboratorio7",
+    "Express",
+    "API",
+    "jQuery"
+  ],
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

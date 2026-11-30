@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú | Nebula Vinyl</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+    <div class="logo"><h2>🎵 Nebula Vinyl</h2></div>
+    <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰ Menú</button>
+    <nav class="nav-list">
+        <a href="index.html">Inicio</a>
+        <a href="menu.html">Menú</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Menú de Nebula Vinyl</h1>
+    <p class="intro-menu">Explora nuestra colección de vinilos y agrega tus favoritos al pedido.</p>
+
+    <!-- Vue controla esta sección: catálogo, búsqueda, filtro y contador del pedido. -->
+    <section id="app-vue" class="catalogo-vue" aria-live="polite">
+        <div class="controles-catalogo">
+            <input v-model="busqueda" type="search" placeholder="Buscar un vinilo..." aria-label="Buscar un vinilo">
+            <select v-model="categoriaSeleccionada" aria-label="Filtrar por categoría">
+                <option value="Todas">Todas las categorías</option>
+                <option v-for="categoria in categorias" :key="categoria" :value="categoria">{{ categoria }}</option>
+            </select>
+            <div class="contador-pedido">🛒 Pedido: <strong>{{ totalPedido }}</strong></div>
+        </div>
+
+        <p v-if="cargando" class="estado-catalogo">Cargando productos...</p>
+        <p v-else-if="error" class="estado-catalogo error">{{ error }}</p>
+        <div v-else-if="productosFiltrados.length" class="productos">
+            <article class="producto" v-for="producto in productosFiltrados" :key="producto.id">
+                <img v-if="producto.imagen" :src="producto.imagen" :alt="producto.nombre" class="imagen-producto">
+                <div v-else class="imagen-sin-foto">🎶</div>
+                <h3>{{ producto.nombre }}</h3>
+                <p>{{ producto.descripcion }}</p>
+                <p class="categoria-producto">Categoría: {{ producto.categoria }}</p>
+                <p class="precio">${{ Number(producto.precio).toFixed(2) }}</p>
+                <button type="button" class="btn-agregar" @click="agregarAlPedido(producto)">Añadir al pedido</button>
+            </article>
+        </div>
+        <p v-else class="estado-catalogo">No se encontraron productos con esa búsqueda.</p>
+    </section>
+</main>
+
+<footer><p>© 2026 Nebula Vinyl</p></footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/jquery.js"></script>
+<script src="js/app.js" defer></script>
+<!-- Vue 3 se carga desde CDN; no requiere configurar otro proyecto ni instalar paquetes. -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script src="js/menu-vue.js"></script>
+</body>
+</html>

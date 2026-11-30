@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<h2>🎵 Nebula Vinyl</h2>
+</div>
+
+<button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰ Menú</button>
+<nav class="nav-list">
+<a href="index.html">Inicio</a>
+<a href="menu.html">Menú</a>
+<a href="nosotros.html">Nosotros</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+
+</header>
+
+<main>
+
+<h1>Contáctanos</h1>
+
+
+<form id="formContacto" novalidate>
+
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" name="nombre" required>
+
+    <label for="correo">Correo</label>
+    <input type="email" id="correo" name="correo" required>
+
+    <label for="asunto">Asunto</label>
+    <select id="asunto">
+        <option>Compra</option>
+        <option>Información</option>
+        <option>Soporte</option>
+    </select>
+
+    <fieldset>
+        <legend>Preferencia de contacto</legend>
+
+        <input type="radio" id="op1" name="preferencia" value="Correo">
+        <label for="op1">Correo</label>
+
+        <input type="radio" id="op2" name="preferencia" value="Teléfono">
+        <label for="op2">Teléfono</label>
+    </fieldset>
+
+    <div id="campoTelefono" style="display: none;">
+        <label for="telefono">Número de teléfono</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="Escribe tu número de teléfono">
+    </div>
+
+    <label for="mensaje">Mensaje</label>
+    <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+
+    <button type="submit" id="btnEnviar">Enviar</button>
+
+    <p id="respuesta"></p>
+
+</form>
+
+
+</main>
+
+<footer>
+<p>© 2026 Nebula Vinyl</p>
+</footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/jquery.js"></script>
+<script src="js/app.js" defer></script>
+
+</body>
+</html>
